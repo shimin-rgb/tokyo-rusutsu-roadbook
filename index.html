@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪落共白头 · 2026.12.19–12.28</title>
+<meta name="description" content="夫妻携两个孩子十日跨圣诞慢旅路书：东京湾拉维斯塔＋留寿都滑雪，含交通/避坑/天气/费用划分">
+<!--
+  ROADBOOK TEMPLATE — 复制本文件改正文即可。三件事别删：
+  1) 上面的 <!doctype>+<meta charset=utf-8>+viewport 外壳（否则本地/TG 打开乱码）
+  2) 下面整段 <style> 设计系统
+  3) 文件末尾的 <script>（导航高亮 + /api/weather 实时天气，静态打开会自动保留快照）
+  换配色：改 :root 的 --sea(主强调) 和 .dN .day-h 渐变。海岸蓝=默认；美术馆紫金示例见注释。
+-->
+<style>
+  :root{
+    --ink:#16243f; --ink2:#42526e; --ink3:#6b7890;
+    --sea:#1f6e8c; --sea-d:#155069;          /* 主强调色（换主题改这两个 + .dN 渐变） */
+    --persimmon:#cf4f2e; --persimmon-d:#a83c20;
+    --gold:#a8801f;
+    --bg:#e9eeea; --band:#dfe7e2;
+    --card:#ffffff; --paper:#fbfaf5;
+    --tip:#fff4dd; --tip-bd:#e6b35c;
+    --ok:#2f7d4f; --ok-bg:#e5f1e8;
+    --cash:#a85f1c; --cash-bg:#f6ebdc;
+    --line:#d4ddd6;
+    --shadow:0 1px 2px rgba(20,35,63,.06),0 6px 18px rgba(20,35,63,.06);
+    --radius:16px;
+  }
+  /* 美术馆紫金主题示例：--sea:#6a4a93;--sea-d:#4c3370;--bg:#efeaf2;--band:#e6dfee;--line:#ddd5e6 */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    color:var(--ink); background:var(--bg);
+    font-size:17px; line-height:1.72; letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:660px;margin:0 auto;padding:0 16px 72px}
+  a{color:var(--sea);text-decoration:none}
+  h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.25}
+  p{margin:.5em 0}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  .cover{
+    background:
+      radial-gradient(120% 90% at 80% -10%, rgba(31,110,140,.20), transparent 60%),
+      linear-gradient(160deg,#16243f 0%, #1c3450 55%, #1f6e8c 130%);
+    color:#fff; border-radius:0 0 26px 26px; padding:30px 20px 26px; margin:0 -16px 18px;
+    position:relative; overflow:hidden;
+  }
+  .cover .eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#bfe0ea;font-weight:700}
+  .cover h1{font-size:2.05rem;font-weight:800;margin:.18em 0 .1em;letter-spacing:.02em}
+  .cover .sub{color:#d7e6ec;font-size:1rem}
+  .cover .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .cover .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+    padding:5px 11px;border-radius:999px;font-size:.85rem}
+
+  nav.pills{position:sticky;top:0;z-index:30;margin:0 -16px 18px;padding:9px 16px;
+    background:rgba(233,238,234,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav.pills .row{display:flex;gap:8px;width:max-content}
+  nav.pills a{flex:0 0 auto;padding:6px 13px;border-radius:999px;font-size:.86rem;font-weight:700;
+    background:#fff;color:var(--ink2);border:1px solid var(--line)}
+  nav.pills a.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .sec{margin:30px 0 0}
+  .sec-eye{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .sec h2{font-size:1.5rem;font-weight:800;margin:.1em 0 .2em}
+  .sec .lead{color:var(--ink2);font-size:.97rem}
+
+  .day{scroll-margin-top:64px;margin-top:26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .day-h{padding:18px 18px 16px;color:#fff;position:relative}
+  .d1 .day-h{background:linear-gradient(135deg,#1f6e8c,#15506a)}
+  .d2 .day-h{background:linear-gradient(135deg,#2f7d6b,#1c5e54)}
+  .d3 .day-h{background:linear-gradient(135deg,#3d6aa6,#274b80)}
+  .d4 .day-h{background:linear-gradient(135deg,#b6603a,#8c3f24)}
+  .day-h .dnum{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85;font-weight:700}
+  .day-h h3{font-size:1.4rem;font-weight:800;margin:.12em 0 .06em}
+  .day-h .date{font-size:.95rem;opacity:.95}
+  .day-h .theme{font-size:.92rem;opacity:.9;margin-top:2px}
+
+  .wx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:13px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 11px;font-size:.86rem}
+  .wx b{font-weight:700}
+  .wx .t{font-size:1.05rem;font-weight:800}
+  .wx .btns{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
+  .wx .btns a{background:#fff;color:var(--ink);font-weight:700;padding:5px 10px;border-radius:9px;font-size:.8rem;white-space:nowrap}
+  .wx .wxtip{flex-basis:100%;font-size:.82rem;color:#f2f8fa;opacity:.96;margin-top:3px;line-height:1.5}
+  .wx .live{display:inline-block;font-size:.66rem;font-weight:800;background:#2f7d4f;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .wx .live.stale{background:#8a6d3b}
+
+  .day-body{padding:6px 14px 16px}
+
+  .tl{position:relative;padding-left:26px;margin-top:14px}
+  .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .stop{position:relative;margin:0 0 14px}
+  .stop::before{content:"";position:absolute;left:-22px;top:7px;width:11px;height:11px;border-radius:50%;
+    background:#fff;border:3px solid var(--sea)}
+  .d2 .stop::before{border-color:#2f7d6b}
+  .d3 .stop::before{border-color:#3d6aa6}
+  .d4 .stop::before{border-color:#b6603a}
+  .stop.run::before{border-color:var(--persimmon)}
+  .stop.move::before{background:var(--sea);border-color:var(--sea)}
+  .d4 .stop.move::before{background:#b6603a;border-color:#b6603a}
+
+  .stop .ttl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .stop .ttl h4{font-size:1.12rem;font-weight:800}
+  .stop .ttl .jp{font-size:.82rem;color:var(--ink3);font-weight:600}
+  .stop .time{font-size:.8rem;font-weight:800;color:var(--sea-d);letter-spacing:.04em}
+  .d4 .stop .time{color:var(--persimmon-d)}
+  .stop p{font-size:.95rem;margin:.35em 0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .chip{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--band);color:var(--ink2);white-space:nowrap}
+  .chip.card{background:var(--ok-bg);color:var(--ok)}        /* 可刷卡 */
+  .chip.cash{background:var(--cash-bg);color:var(--cash)}    /* 备现金 */
+  .chip.free{background:#e7f0f4;color:var(--sea-d)}          /* 免费 */
+  .chip.fee{background:#f0ece1;color:var(--gold)}            /* 收费 */
+  .chip.book{background:#fbe3dd;color:var(--persimmon-d)}    /* 需预约 */
+
+  .mapbtn{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:700;
+    background:var(--sea);color:#fff;padding:5px 11px;border-radius:9px;margin-top:6px}
+  .mapbtn.alt{background:#fff;color:var(--sea);border:1px solid var(--sea)}
+  .coord{font-size:.74rem;color:var(--ink3);margin-left:8px;font-variant-numeric:tabular-nums}
+
+  .tipbox{background:var(--tip);border:1px solid var(--tip-bd);border-left:5px solid var(--persimmon);
+    border-radius:10px;padding:10px 12px;margin:9px 0;font-size:.9rem;color:#5a4423}
+  .tipbox b{color:var(--persimmon-d)}
+  .tipbox .lb{display:inline-block;font-weight:800;color:var(--persimmon-d);margin-bottom:2px}
+  .tipbox ul{margin:.3em 0;padding-left:1.1em}
+  .tipbox li{margin:.2em 0}
+
+  details.alt{margin:8px 0 2px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;overflow:hidden}
+  details.alt>summary{cursor:pointer;list-style:none;padding:11px 14px;font-weight:800;font-size:.95rem;color:var(--ink)}
+  details.alt>summary::-webkit-details-marker{display:none}
+  details.alt>summary::after{content:"▾";float:right;color:var(--ink3);transition:transform .2s}
+  details.alt[open]>summary::after{transform:rotate(180deg)}
+  details.alt .inner{padding:0 14px 12px}
+  .altspot{padding:10px 0;border-top:1px solid var(--line)}
+  .altspot h5{font-size:1rem;font-weight:800;margin:0}
+  .altspot .jp{font-size:.8rem;color:var(--ink3);font-weight:600}
+  .altspot p{font-size:.9rem;margin:.3em 0}
+
+  details.fold{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  details.fold>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:1.05rem}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary .em{font-size:1.15rem;margin-right:7px}
+  details.fold>summary::after{content:"＋";float:right;color:var(--sea);font-weight:800}
+  details.fold[open]>summary::after{content:"－"}
+  details.fold .inner{padding:2px 16px 16px;font-size:.95rem}
+  details.fold .inner h4{font-size:1rem;margin:14px 0 4px;color:var(--sea-d)}
+
+  .kv{margin:6px 0}
+  .kv b{color:var(--ink)}
+  .note{font-size:.86rem;color:var(--ink3)}
+
+  .phrase{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin:7px 0}
+  .phrase .cn{font-weight:800}
+  .phrase .ja{font-size:1.05rem;color:var(--sea-d);font-weight:700;margin:1px 0}
+  .phrase .ro{font-size:.82rem;color:var(--ink3);font-style:italic}
+
+  .dish{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .dish:first-child{border-top:0}
+  .dish .em{font-size:1.5rem;line-height:1.2}
+  .dish .cn{font-weight:800}
+  .dish .ja{color:var(--sea-d);font-weight:700;font-size:.92rem}
+  .dish .desc{font-size:.88rem;color:var(--ink2)}
+
+  .callout{background:#fff;border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:12px;padding:13px 15px;margin:12px 0;box-shadow:var(--shadow)}
+  .callout.warn{border-left-color:var(--persimmon)}
+  .callout.book{border-left-color:var(--persimmon)}
+  .callout h4{font-size:1.05rem;margin:0 0 5px}
+  .callout ul{margin:.3em 0;padding-left:1.15em}
+  .callout li{margin:.28em 0;font-size:.93rem}
+
+  .foot{margin-top:34px;text-align:center;color:var(--ink3);font-size:.82rem;line-height:1.6}
+  .foot .hr{height:1px;background:var(--line);margin:0 0 16px}
+
+  .routemap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:2px 0 4px}
+  .rm-h{font-size:.82rem;font-weight:800;color:var(--ink2);margin-bottom:9px;letter-spacing:.02em}
+  .rm-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 5px}
+  .rn{font-size:.82rem;font-weight:700;line-height:1.2;background:#fff;border:1.5px solid var(--sea);
+    color:var(--sea-d);border-radius:9px;padding:5px 9px}
+  .d2 .rn{border-color:#2f7d6b;color:#1c5e54}
+  .d3 .rn{border-color:#3d6aa6;color:#274b80}
+  .d4 .rn{border-color:#b6603a;color:#8c3f24}
+  .rn.term{background:var(--ink);border-color:var(--ink);color:#fff}
+  .d2 .rn.term,.d3 .rn.term,.d4 .rn.term{background:var(--ink);border-color:var(--ink);color:#fff}
+  .rn.opt{border-style:dashed;border-color:var(--ink3);color:var(--ink3);font-weight:600}
+  .rn small{font-weight:600;opacity:.8;font-size:.86em}
+  .arr{color:var(--ink3);font-weight:800;font-size:.9rem}
+  .rseg{display:inline-flex;align-items:center;gap:3px;font-size:.71rem;font-weight:800;color:var(--ink2);
+    background:var(--band);border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+  .leg{font-size:.84rem;color:var(--ink2);background:var(--paper);border-left:3px solid var(--sea);border-radius:0 9px 9px 0;padding:5px 11px;margin:8px 0 4px}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  @media (min-width:560px){ .wrap{font-size:17.5px} }
+.heroimg{width:100%;border-radius:12px;display:block;margin:14px 0 2px}
+  .cover .heroimg{margin:16px 0 0;border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="container">  <!-- ============ 封面 ============ -->
+  <header class="cover">
+    <div class="eyebrow">Snowfall · Family Journey</div>
+    <h1>雪落共白头</h1>
+    <div class="sub">十日携家跨圣诞，从东京湾暖汤行至北海道粉雪。</div>
+    <div class="meta">
+      <span>🗓 2026.12.19–12.28</span><span>👨‍👩‍👧‍👦 夫妻 + 两个孩子</span><span>🏨 东京湾拉维斯塔 + 留寿都</span><span>⛷️ 滑雪 · 泡汤 · 慢旅</span>
+    </div>
+    <img class="heroimg" src="img/cover.jpg" alt="一家四口在留寿都雪山下">
+  </header>
+
+  <nav class="pills"><div class="row">
+    <a href="#prep" data-t>行前必读</a>
+    <a href="#d1" data-t>D1 抵达</a>
+    <a href="#d2" data-t>D2 东京</a>
+    <a href="#d3" data-t>D3 热海</a>
+    <a href="#d4" data-t>D4 自由日</a>
+    <a href="#d5" data-t>D5 进山</a>
+    <a href="#d6" data-t>D6 滑雪</a>
+    <a href="#d7" data-t>D7 滑雪</a>
+    <a href="#d8" data-t>D8 滑雪</a>
+    <a href="#d9" data-t>D9 返程</a>
+    <a href="#hotel" data-t>酒店设施</a>
+    <a href="#ski" data-t>滑雪攻略</a>
+    <a href="#fee" data-t>费用划分</a>
+    <a href="#eat" data-t>美食</a>
+    <a href="#sos" data-t>应急</a>
+  </div></nav>
+
+  <p class="note" style="margin-top:-4px">📱 这是给你手机上看的路书。每个地点有 <b>📍地图按钮</b>、营业/付款/预约小标签，以及 <b style="color:var(--persimmon-d)">🇯🇵「和国内不同·别踩坑」</b>提示。天气是“快照＋实时按钮”，出行前 3–5 天预报才准。文末有 <b>💰 费用划分</b>与 <b>⛷️ 滑雪攻略</b>。</p>
+
+  <section id="prep" class="sec">
+    <div class="sec-eye">Before you go</div>
+    <h2>行前必读</h2>
+    <p class="lead">这趟旅行不用赶热门行程打卡，也不必攒着刻意的话题硬聊。就踩着落雪的节奏慢慢走，泡汤时看雾气漫过明净窗沿，滑雪时接住彼此递来的暖意。你先是你自己，再是伴侣与父母，趁雪落肩头时，重新做回彼此身边最松弛的爱人与家人。</p>
+
+    <details class="fold" open>
+      <summary><span class="em">✈️</span>机票 & 接送（先确认时刻）</summary>
+      <div class="inner">
+        <h4>往返航班</h4>
+        <p class="kv"><b>去程 12/19</b>：杭州 → 成田直飞（<span class="tnum">时刻待确认</span>），<b>金总携车接机</b>。<br>
+        <b>国内段 12/23</b>：东京 → 北海道 <span class="tnum">BC713</span>（时刻待确认）。<br>
+        <b>国内段 12/27</b>：北海道 → 成田 <span class="tnum">MM578</span>（时刻待确认）。<br>
+        <b>返程 12/28</b>：成田直飞杭州。</p>
+        <div class="tipbox"><span class="lb">⚠️ 三个航班时刻都还没拿到</span>
+          <ul><li>拿到机票后<b>按实际起降时间对齐每天动线</b>，尤其 12/23 东京→北海道、12/27 北海道→成田这两段。</li>
+          <li>接机是「杭州→成田直飞那班」，落地后跟金总确认碰面口。</li>
+          <li>BC713 是 <b>Skymark 天马航空</b>，通常从<b>羽田（HND）</b>起飞；MM578 是 <b>Peach 乐桃航空</b>，落地<b>成田（NRT）</b>——出发机场/航站楼务必以登机牌为准，别跑错机场。</li></ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="fold" open>
+      <summary><span class="em">🏨</span>住宿 & 入住信息</summary>
+      <div class="inner">
+        <h4>东京湾拉维斯塔酒店 La Vista Tokyo Bay（12/19–12/23）</h4>
+        <p class="kv">东京都<b>江东区丰洲 6-4-40</b>（距台场驾车约 4km）· <b>2022 年开业</b>· 五钻 · 天然温泉<br>
+        4.6 分 / 1501 条评价，获评「非常适合家庭旅行」。入住 <span class="tnum">15:00 后</span> · 退房 <span class="tnum">11:00 前</span>（以确认单为准）。</p>
+        <h4>留寿都度假酒店 Rusutsu Resort Hotel &amp; Convention（12/23–12/27）</h4>
+        <p class="kv">Junior Suite Mountain View（66㎡ 大套房，最大 4 人，全酒店仅 7 间）· <b>含早餐</b><br>
+        入住 <span class="tnum">12/23</span> · 退房 <span class="tnum">12/27</span>（共 4 晚）。</p>
+        <h4>成田机场附近酒店（12/27 一晚）</h4>
+        <p class="kv">⚠️ <b>具体暂空</b>，待预订后补入本页。</p>
+        <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 早前行程单写的是「东京日航酒店」，最终住宿以你发来的截图（东京湾拉维斯塔）和<b>预订确认单</b>为准，入住前再核对一遍酒店名与地址。</div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="em">🚗</span>包车 & 交通（2 天 10H）</summary>
+      <div class="inner">
+        <p class="kv"><b>用车 2 天</b>：热海一日游（东京当天往返）+ 东京市内观光，<b>具体日期待定</b>，本路书暂按 <b>12/20 东京市内、12/21 热海</b>排布，可灵活对调。<br>
+        参考价 <span class="tnum">130,000 円</span>（含往返高速，每天 10 小时）。</p>
+        <div class="tipbox"><span class="lb">🇯🇵 和国内不同</span>
+          <ul><li>日本包车多为「含司机、按小时」计，<b>超时另计</b>，出发前列清每天想去的点、把顺路动线给司机，省时也省钱。</li>
+          <li>高速费、停车费是否含在报价里，提前问清。</li></ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="em">🚌</span>留寿都机场巴士（提前预约）</summary>
+      <div class="inner">
+        <p class="kv">新千岁空港 ⇔ 留寿都 <b>「ビッグランズ号 Big Runs」</b>：单程约 <span class="tnum">120 分钟</span>。<br>
+        在线预约 <span class="tnum">5,000 円/人/单程</span>（大人儿童同价，4 岁以上需占座），<b>使用日 7 天前 24:00 前</b>完成在线预约；非在线预约 5,500 円。</p>
+        <div class="tipbox"><span class="lb">🇯🇵 和国内不同：取消有罚金</span>
+          <ul><li>前日取消收 <span class="tnum">40%</span>、当日出发前 <span class="tnum">50%</span>、当日无联络缺席 <span class="tnum">100%</span>。</li>
+          <li>你的旅行社套餐注明「含机场往返接送大巴」——<b>跟旅行社确认这趟是否已含</b>，避免重复预约又付一次钱。</li></ul>
+        </div>
+      </div>
+    </details>
+
+    <div class="callout warn">
+      <h4>⚠️ 出行前请再确认（信息会变）</h4>
+      <ul>
+        <li>三个航班（杭州直飞 / BC713 / MM578）时刻，及 12/27 成田机场酒店预订。</li>
+        <li>滑雪票是否含在套餐里（行程单写「滑雪票自理」）。</li>
+        <li>留寿都机场穿梭巴士是否已由旅行社代订。</li>
+        <li>天气：本页是快照，出行前 3–5 天点「🌤 实时天气」复核；北海道昼夜温差大（夜间可到 -16℃）。</li>
+      </ul>
+    </div>
+  </section>  <section id="d1" class="sec"><div class="sec-eye">Day 1 · 12/19 周五</div><h2>落地 · 安顿</h2></section>
+  <article class="day d1">
+    <div class="day-h">
+      <div class="dnum">Day 1 · 12/19 周五</div>
+      <h3>湾夜初泊</h3>
+      <div class="date">12月19日（周五）</div>
+      <div class="theme">暖汤拂去旅途倦意，抬眼是东京湾的万家灯火</div>
+      <div class="wx" data-loc="tokyo19" data-date="2026-12-19">
+        <span class="t" data-wx="temp">☁️ 13° / 7°</span>
+        <span data-wx="desc">多云</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Tokyo" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.6517,139.7903,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d1.jpg" alt="东京湾夜景">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 成田进市区</div>
+        <div class="rm-flow">
+          <span class="rn term">成田空港</span>
+          <span class="rseg">🚗 约70分</span>
+          <span class="rn">东京湾拉维斯塔</span>
+          <span class="arr">›</span>
+          <span class="rn">酒店温泉</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">落地 → 约70分</span><h4>成田空港 → 酒店（金总携车接机）</h4></div>
+          <p>杭州 → 成田直飞落地后，跟金总在到达口碰面，直接乘车前往江东区丰洲的拉维斯塔，全程高速约 70 分钟。</p>
+          <div class="chips"><span class="chip">🚗 接机</span><span class="chip">⏱ 约70分</span><span class="chip book">🤝 先约碰面口</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>东京湾拉维斯塔酒店 入住</h4><span class="jp">ラビスタ東京ベイ</span></div>
+          <p>15:00 后入住，先放下行李。2022 年开业、带天然温泉，获评「非常适合家庭旅行」，紧邻台场。</p>
+          <div class="chips"><span class="chip">🏨 入住15:00后</span><span class="chip free">♨ 天然温泉</span><span class="chip card">💳 已订</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.6517,139.7903" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6517, 139.7903</span>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>♨ 顶楼温泉 · 看东京湾</h4></div>
+          <p>落地第一晚不赶景点，泡一轮酒店天然温泉，把旅途倦意泡散；窗边就是东京湾与彩虹桥的万家灯火。</p>
+          <div class="chips"><span class="chip free">💴 住客免费</span><span class="chip">🕘 至深夜</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 日本温泉大多<b>谢绝有纹身者入内</b>（或需贴遮盖贴）；泡汤前先冲淋，毛巾别浸入池里。</div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今晚吃</h4><ul><li>丰洲 / 台场一带家庭餐厅或和食；不想动就在酒店或丰洲 LA 港食堂解决。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（落地早 / 精神好）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>丰洲市场 <span class="jp">とよす市場</span></h5>
+            <p>想次日清晨吃海鲜可早起来；当天到得早可先散个步。</p>
+            <a class="mapbtn alt" href="https://www.google.com/maps/search/?api=1&query=35.6447,139.7848" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6447, 139.7848</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section id="d2" class="sec"><div class="sec-eye">Day 2 · 12/20 周六</div><h2>东京市内 · 包车第1天</h2></section>
+  <article class="day d2">
+    <div class="day-h">
+      <div class="dnum">Day 2 · 12/20 周六</div>
+      <h3>雨日闲行</h3>
+      <div class="date">12月20日（周六）</div>
+      <div class="theme">雨丝慢落东京街巷，室内闲游自有松弛意趣</div>
+      <div class="wx" data-loc="tokyo20" data-date="2026-12-20">
+        <span class="t" data-wx="temp">🌧 7° / 1°</span>
+        <span data-wx="desc">雨夹雪 · 降水约 34.7mm</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Tokyo" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.7101,139.8107,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d2.jpg" alt="东京晴空塔雨中">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 雨天室内为主</div>
+        <div class="rm-flow">
+          <span class="rn term">酒店</span>
+          <span class="rseg">🚗 约30分</span>
+          <span class="rn">晴空塔</span>
+          <span class="arr">›</span>
+          <span class="rn">浅草寺</span>
+          <span class="arr">›</span>
+          <span class="rn">台场 DiverCity</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop">
+          <div class="ttl"><h4>东京晴空塔</h4><span class="jp">とうきょうスカイツリー</span></div>
+          <div class="leg">🚗 酒店出发约 30 分</div>
+          <p>634m 地标，雨天首选室内观景。登上展望台看雨雾里的东京，天气好时还能望见富士山。</p>
+          <div class="chips"><span class="chip">🕘 10:00–21:00</span><span class="chip fee">🎫 观景需票</span><span class="chip card">💳 可刷卡</span><span class="chip">⏱ 1.5–2h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.7101,139.8107" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.7101, 139.8107</span>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>浅草寺 · 雷门</h4><span class="jp">せんそうじ・かみなりもん</span></div>
+          <div class="leg">🚗 晴空塔过去约 5 分 / 步行 15 分</div>
+          <p>雨中浅草更安静，仲见世通两侧店铺可躲雨逛，买点人形烧、招财猫伴手礼。</p>
+          <div class="chips"><span class="chip">🕘 6:30–17:00</span><span class="chip free">💴 免费</span><span class="chip">⏱ 1h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.7148,139.7967" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.7148, 139.7967</span>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 参拜神社记得先洗手漱口（手水舍）；仲见世通很多小摊只收现金，备点零钱。</div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>台场 DiverCity（室内商场）</h4><span class="jp">ダイバーシティ東京</span></div>
+          <div class="leg">🚗 浅草过去约 25 分</div>
+          <p>室内商场适合雨天，1:1 独角兽高达立像、大量亲子可逛的品牌与美食街，孩子不无聊。</p>
+          <div class="chips"><span class="chip">🕘 10:00–21:00</span><span class="chip card">💳 可刷卡</span><span class="chip">⏱ 2–3h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.6274,139.7736" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6274, 139.7736</span>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天午餐</h4><ul><li>晴空塔 Solamachi 或台场美食街，和食 / 亲子餐厅选择多，人均约 1500–2500 円。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（想换 / 购物 / 亲子）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>银座 <span class="jp">ぎんざ</span></h5>
+            <p>雨天逛街首选，百货与精品集中；家庭可去 Ginza Six 或东急 Plaza 的室内。</p>
+            <a class="mapbtn alt" href="https://www.google.com/maps/search/?api=1&query=35.6717,139.7650" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6717, 139.7650</span>
+          </div>
+          <div class="altspot">
+            <h5>东京迪士尼乐园 <span class="jp">ディズニーランド</span></h5>
+            <p>孩子想玩可整天泡乐园（需另购票），离酒店不远；雨天有雨衣也能玩。</p>
+            <a class="mapbtn alt" href="https://www.google.com/maps/search/?api=1&query=35.6329,139.8804" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6329, 139.8804</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>  <section id="d3" class="sec"><div class="sec-eye">Day 3 · 12/21 周日</div><h2>热海一日 · 包车第2天</h2></section>
+  <article class="day d3">
+    <div class="day-h">
+      <div class="dnum">Day 3 · 12/21 周日</div>
+      <h3>热海听风</h3>
+      <div class="date">12月21日（周日）</div>
+      <div class="theme">滨海小镇浸着温软热气，风里都裹着海的闲意</div>
+      <div class="wx" data-loc="atami21" data-date="2026-12-21">
+        <span class="t" data-wx="temp">🌨 3° / 0°</span>
+        <span data-wx="desc">雨夹雪转阴 · 沿海稍暖</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Atami" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.1034,139.0777,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d3.jpg" alt="热海海景">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 东京往返热海（当天回）</div>
+        <div class="rm-flow">
+          <span class="rn term">东京</span>
+          <span class="rseg">🚗 约2h</span>
+          <span class="rn">热海梅园</span>
+          <span class="arr">›</span>
+          <span class="rn">MOA美术馆</span>
+          <span class="arr">›</span>
+          <span class="rn">阳光海滩</span>
+          <span class="arr">›</span>
+          <span class="rn term">回东京</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">早 8:30 → 10:30</span><h4>东京 → 热海（包车当天往返）</h4></div>
+          <p>走东名高速一路南下，约 2 小时到热海；含往返高速费，超 10 小时部分与司机提前沟通。</p>
+          <div class="chips"><span class="chip">🚗 包车</span><span class="chip">⏱ 单程约2h</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>热海梅园</h4><span class="jp">あたみばいえん</span></div>
+          <p>号称「日本最早开的梅花」，12 月下旬早开品种已探头，园内步道轻快，孩子也能轻松走。</p>
+          <div class="chips"><span class="chip">🕘 8:30–16:00</span><span class="chip fee">🎫 门票数百円</span><span class="chip">⏱ 40分–1h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.0875,139.0880" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.0875, 139.0880</span>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>MOA 美术馆</h4><span class="jp">エムオーエーびじゅつかん</span></div>
+          <div class="leg">🚗 梅园过去约 10 分</div>
+          <p>建在山坡上的现代美术馆，室内展陈丰富，观景台能俯瞰热海海岸；雨天雪天都好待。</p>
+          <div class="chips"><span class="chip">🕘 9:30–16:30</span><span class="chip fee">🎫 成人约1800円</span><span class="chip card">💳 可刷卡</span><span class="chip">⏱ 1.5h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.1014,139.0681" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.1014, 139.0681</span>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>热海阳光海滩 · 海边散步</h4><span class="jp">サンビーチ</span></div>
+          <div class="leg">🚗 美术馆下来约 5 分</div>
+          <p>吹吹海风、听听浪声，热海的闲意都在风里；棕榈树步道适合拍照。</p>
+          <div class="chips"><span class="chip free">💴 免费</span><span class="chip">⏱ 30分</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.0889,139.0710" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.0889, 139.0710</span>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天午餐</h4><ul><li>热海站前或海边的海鲜丼 / 金目鲷料理（金目鯛是当地名物），人均约 2000–3000 円。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（想泡汤 / 换行程）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>热海站前商店街 <span class="jp">平和通り</span></h5>
+            <p>回程前逛吃土特产、温泉馒头；离车站近，不耽误返程。</p>
+            <a class="mapbtn alt" href="https://www.google.com/maps/search/?api=1&query=35.1034,139.0777" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.1034, 139.0777</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section id="d4" class="sec"><div class="sec-eye">Day 4 · 12/22 周一</div><h2>东京自由日</h2></section>
+  <article class="day d4">
+    <div class="day-h">
+      <div class="dnum">Day 4 · 12/22 周一</div>
+      <h3>自由晃荡</h3>
+      <div class="date">12月22日（周一）</div>
+      <div class="theme">不设目的地的闲逛，处处都是不期而遇的小惊喜</div>
+      <div class="wx" data-loc="tokyo22" data-date="2026-12-22">
+        <span class="t" data-wx="temp">☀️ 5° / -2°</span>
+        <span data-wx="desc">晴间雾</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Tokyo" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.6447,139.7848,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d4.jpg" alt="东京街头闲逛">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 自由安排 · 休整为主</div>
+        <div class="rm-flow">
+          <span class="rn term">酒店</span>
+          <span class="rseg">🚶 步行/轻轨</span>
+          <span class="rn opt">丰洲市场</span>
+          <span class="arr">›</span>
+          <span class="rn opt">台场海滨</span>
+          <span class="arr">›</span>
+          <span class="rn term">收行李</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop run">
+          <div class="ttl"><span class="time">清晨</span><h4>🦪 丰洲市场早市（可选）</h4></div>
+          <p>想看金枪鱼拍卖要赶早预约；不想早起就正常时间过来吃碗海鲜丼当早餐。</p>
+          <div class="chips"><span class="chip free">💴 免费入场</span><span class="chip">⏱ 1h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.6447,139.7848" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6447, 139.7848</span>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>台场海滨公园 · 补货购物</h4><span class="jp">お台場海浜公園</span></div>
+          <div class="leg">🚶 酒店过去约 10 分</div>
+          <p>海边散散步、看看彩虹桥与自由女神像复刻像；缺的御寒装备、伴手礼在这一带商场补上。</p>
+          <div class="chips"><span class="chip free">💴 免费</span><span class="chip card">💳 购物可刷卡</span><span class="chip">⏱ 2h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.6278,139.7720" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6278, 139.7720</span>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>收行李 · 为进山做准备</h4><span class="jp">荷造り</span></div>
+          <p>明早飞北海道，羽绒服、雪地靴、手套帽子围巾、护手霜备齐；电子设备充满电。</p>
+          <div class="chips"><span class="chip">🧳 早睡</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 和国内不同</span> 留寿都夜间可到 <b>-16℃</b>，与东京温差极大；把最厚的保暖衣物放进随身易取处，落地就穿。</div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>自由选择：丰洲市场海鲜、台场商场餐厅，或酒店周边居酒屋提前吃一顿暖身。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（时间多 / 想加戏）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>东京迪士尼海洋 <span class="jp">ディズニーシー</span></h5>
+            <p>时间充裕可去海洋园区（需另购票），离拉维斯塔约 20 分车程。</p>
+            <a class="mapbtn alt" href="https://www.google.com/maps/search/?api=1&query=35.6276,139.8876" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.6276, 139.8876</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>  <section id="d5" class="sec"><div class="sec-eye">Day 5 · 12/23 周一</div><h2>赴雪进山</h2></section>
+  <article class="day d1">
+    <div class="day-h">
+      <div class="dnum">Day 5 · 12/23 周一</div>
+      <h3>赴雪进山</h3>
+      <div class="date">12月23日（周一）</div>
+      <div class="theme">从东京湾的暖汤，飞越海峡奔向粉雪深处</div>
+      <div class="wx" data-loc="rusutsu23" data-date="2026-12-23">
+        <span class="t" data-wx="temp">🌨 -0° / -16°</span>
+        <span data-wx="desc">干雪 · 夜间严寒</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Rusutsu" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?42.7364,140.8790,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d5.jpg" alt="飞越海峡赴雪乡">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 东京 → 北海道留寿都</div>
+        <div class="rm-flow">
+          <span class="rn term">东京</span>
+          <span class="rseg">✈ BC713</span>
+          <span class="rn">新千岁</span>
+          <span class="rseg">🚌 约120分</span>
+          <span class="rn term">留寿都</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">早班机</span><h4>东京 → 新千岁空港（BC713）</h4></div>
+          <p>从拉维斯塔退房（11:00 前），提前约 2 小时到机场。BC713 时刻待确认，落地后留意接驳指示。</p>
+          <div class="chips"><span class="chip">✈ 国内段</span><span class="chip book">🤝 先确认时刻</span></div>
+        </div>
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">落地 → 约2h</span><h4>新千岁 → 留寿都（接驳大巴）</h4></div>
+          <p>旅行社套餐「含机场往返接送大巴」；若无接驳则乘「ビッグランズ号 Big Runs」直达，单程约 120 分、5000 円/人（需 7 天前预约）。</p>
+          <div class="chips"><span class="chip">🚌 巴士</span><span class="chip">⏱ 约120分</span><span class="chip book">📅 7天前约</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 和国内不同</span> 北海道冬季昼短，<b>天黑约 16:00</b>；进山尽量赶早班机，天黑前办完入住，别把时间耗在路上。</div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>留寿都度假酒店 入住</h4><span class="jp">ルスツリゾートホテル＆コンベンション</span></div>
+          <p>Junior Suite Mountain View（66㎡ 大套房，全酒店仅 7 间），含早餐；酒店紧邻滑雪场，出门即雪道。</p>
+          <div class="chips"><span class="chip">🏨 66㎡套房</span><span class="chip free">🍳 含早</span><span class="chip card">💳 已订</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=42.7364,140.8790" target="_blank" rel="noopener">📍 地图</a><span class="coord">42.7364, 140.8790</span>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>♨ 初泡ことぶきの湯</h4></div>
+          <p>温泉「ことぶきの湯」2019 年开业，露天池 20m、洞窟风吕、钠-碳酸氢盐泉；落地头一晚先泡暖身子，把旅途凉气泡散。</p>
+          <div class="chips"><span class="chip free">💴 住客免费</span><span class="chip">🕘 至深夜</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 露天温泉与洞窟风吕温差大，先从脚泡起；有纹身者需遮盖贴。</div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今晚吃</h4><ul><li>酒店内餐厅或周边食堂先吃顿暖的；留寿都夜间气温可到 <b>-16℃</b>，别为找店走太远。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（到达早 / 想先逛逛）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>留寿都度假区内散步 <span class="jp">ルスツリゾート</span></h5>
+            <p>办完入住先熟悉环境，看滑雪场入口、雪具租赁位置，为明天开滑做热身。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section id="d6" class="sec"><div class="sec-eye">Day 6 · 12/24 周二</div><h2>滑雪初体验</h2></section>
+  <article class="day d2">
+    <div class="day-h">
+      <div class="dnum">Day 6 · 12/24 周二</div>
+      <h3>雪夜平安</h3>
+      <div class="date">12月24日（周二）</div>
+      <div class="theme">平安夜粉雪初落，温泉把一年的疲惫都泡软</div>
+      <div class="wx" data-loc="rusutsu24" data-date="2026-12-24">
+        <span class="t" data-wx="temp">🌨 -0° / -16°</span>
+        <span data-wx="desc">干雪 · 体感更冷</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Rusutsu" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?42.7364,140.8790,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d6.jpg" alt="粉雪初体验">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 滑雪初学 + 平安夜温泉</div>
+        <div class="rm-flow">
+          <span class="rn term">酒店</span>
+          <span class="rseg">🚶 步行</span>
+          <span class="rn">滑雪学校</span>
+          <span class="arr">›</span>
+          <span class="rn">初级道</span>
+          <span class="arr">›</span>
+          <span class="rn term">温泉</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop">
+          <div class="ttl"><h4>租雪具 · 报入门课</h4><span class="jp">スキーレンタル</span></div>
+          <p>酒店紧邻雪具租赁点，双板/单板、雪服、头盔都能租；零基础建议上午先上节入门课，教练带练更安全。</p>
+          <div class="chips"><span class="chip">🎿 租雪具</span><span class="chip fee">💰 另付</span><span class="chip book">📅 提前约课</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 孩子一个小学高年级、一个高中，<b>Samurai Kids 课只收 4–7 岁</b>，不适用；给俩孩子报「青少年/成人入门班」更合适。</div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>初级道 / Family Course 练习</h4><span class="jp">ファミリーコース</span></div>
+          <p>留寿都三山总降雪 58/62/118cm，干雪「一部滑走可」；先在平缓初级道找脚感，不着急上陡坡。</p>
+          <div class="chips"><span class="chip">⛷ 初级道</span><span class="chip free">💴 已含雪票</span><span class="chip">⏱ 半日</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>平安夜晚餐</h4><span class="jp">クリスマスイブ</span></div>
+          <p>酒店内オクトーバーフェスト自助餐（北海道 buffet，不可预约，先到先得），或提前订しゃぶしゃぶ（完全预约制）。</p>
+          <div class="chips"><span class="chip">🍽 自助</span><span class="chip card">💳 可刷卡</span><span class="chip book">🍲 涮锅需约</span></div>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>♨ 平安夜温泉</h4></div>
+          <p>滑完一天最治愈的是泡进露天温泉，看雪从头顶落下；一家四口各自把疲惫交还热水，暖意从脚尖漫上来。</p>
+          <div class="chips"><span class="chip free">💴 住客免费</span></div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>午：雪场食堂或度假区内简餐；晚：オクトーバーフェスト自助或しゃぶしゃぶ（记得提前约）。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（想玩别的 / 不想滑）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>Kids Park / 玩雪区 <span class="jp">キッズパーク</span></h5>
+            <p>不想上雪道就玩雪地轮胎、堆雪人，全家都能参与，孩子最爱。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>  <section id="d7" class="sec"><div class="sec-eye">Day 7 · 12/25 周三</div><h2>雪境圣诞</h2></section>
+  <article class="day d3">
+    <div class="day-h">
+      <div class="dnum">Day 7 · 12/25 周三</div>
+      <h3>雪境圣诞</h3>
+      <div class="date">12月25日（周三）</div>
+      <div class="theme">雪国圣诞，一家人裹着暖意滑进年末的慢时光</div>
+      <div class="wx" data-loc="rusutsu25" data-date="2026-12-25">
+        <span class="t" data-wx="temp">🌨 4° / -5°</span>
+        <span data-wx="desc">阵雪 · 较前两日暖</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Rusutsu" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?42.7364,140.8790,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d7.jpg" alt="雪境圣诞">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 全天滑雪 + 圣诞夜</div>
+        <div class="rm-flow">
+          <span class="rn term">酒店</span>
+          <span class="rseg">🚶 步行</span>
+          <span class="rn">雪场(西/东山)</span>
+          <span class="arr">›</span>
+          <span class="rn">雪场午餐</span>
+          <span class="arr">›</span>
+          <span class="rn term">圣诞夜</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop">
+          <div class="ttl"><h4>全天滑雪 · 三山逐雪</h4><span class="jp">ルスツ三山</span></div>
+          <p>留寿都三山（西、东、イゾラ）雪况约 25/25/35cm；昨天找到脚感后，今天可小进阶，挑平缓蓝道多练几趟。</p>
+          <div class="chips"><span class="chip">⛷ 滑雪</span><span class="chip free">💴 已含雪票</span><span class="chip">🕘 9:00–16:00</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>雪场午餐 · ネーヴェカフェ</h4><span class="jp">ネーヴェカフェ</span></div>
+          <p>雪场内的咖啡轻食，滑累了就近补充能量；北海道牛奶、热可可暖胃又应景。</p>
+          <div class="chips"><span class="chip">☕ 咖啡轻食</span><span class="chip card">💳 可刷卡</span></div>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>🎄 圣诞夜 · 酒店时光</h4></div>
+          <p>雪夜圣诞不必赶场，一家人在酒店吃顿热乎的、拍张雪中全家福；屋外白雪皑皑，屋里灯光暖黄。</p>
+          <div class="chips"><span class="chip">🎄 圣诞</span><span class="chip card">💳 可刷卡</span></div>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>♨ 温泉收尾</h4></div>
+          <p>连滑两天，睡前再泡一轮ことぶきの湯，让酸软的腿在热水里松开。</p>
+          <div class="chips"><span class="chip free">💴 住客免费</span></div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>午：ネーヴェカフェ或雪场食堂；晚：度假区内餐厅（圣诞夜人多，可早点落座）。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（想换花样 / 想看景）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>イゾラ山缆车观景 <span class="jp">イゾラ</span></h5>
+            <p>搭缆车登高看三山雪景与远处羊蹄山，不滑雪也能赏雪，适合拍照。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section id="d8" class="sec"><div class="sec-eye">Day 8 · 12/26 周四</div><h2>粉雪逐风</h2></section>
+  <article class="day d4">
+    <div class="day-h">
+      <div class="dnum">Day 8 · 12/26 周四</div>
+      <h3>粉雪逐风</h3>
+      <div class="date">12月26日（周四）</div>
+      <div class="theme">在粉雪里乘风而下，把这一年没说的话都笑出来</div>
+      <div class="wx" data-loc="rusutsu26" data-date="2026-12-26">
+        <span class="t" data-wx="temp">🌨 1° / -6°</span>
+        <span data-wx="desc">雪 · 降水约 12.4mm</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Rusutsu" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?42.7364,140.8790,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d8.jpg" alt="粉雪逐风">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 粉雪滑道 + 收尾温泉</div>
+        <div class="rm-flow">
+          <span class="rn term">酒店</span>
+          <span class="rseg">🚶 步行</span>
+          <span class="rn">粉雪滑道</span>
+          <span class="arr">›</span>
+          <span class="rn">午餐</span>
+          <span class="arr">›</span>
+          <span class="rn term">温泉</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop">
+          <div class="ttl"><h4>粉雪滑道 · 尽情滑</h4><span class="jp">パウダースノー</span></div>
+          <p>留寿都的干粉雪是招牌，今天的雪刚好补一层新粉；有基础的家人可挑战稍陡的雪道，新手继续初级道巩固。</p>
+          <div class="chips"><span class="chip">⛷ 滑雪</span><span class="chip free">💴 已含雪票</span><span class="chip">🕘 9:00–16:00</span></div>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 粉雪滑道雪质松软但也更费力，量力而行；天冷注意脸和手的防冻，随身带暖宝宝。</div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>滑雪收尾 · 还雪具</h4><span class="jp">レンタル返却</span></div>
+          <p>今天下午收雪板、还雪具，为明天返程留出从容时间；顺手把滑雪票根、租借单整理好。</p>
+          <div class="chips"><span class="chip">🎿 还雪具</span><span class="chip">⏱ 提前还</span></div>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>♨ 收尾温泉 · 整理行李</h4></div>
+          <p>最后一晚在留寿都，泡汤后开始收拾行李；明早退房 + 巴士回新千岁，滑雪装备别落房里。</p>
+          <div class="chips"><span class="chip free">💴 住客免费</span><span class="chip">🧳 收行李</span></div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>午：雪场简餐；晚：度假区内再吃一顿热乎的，给雪国之行画个句号。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（提前收工 / 想买伴手礼）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>度假区商店街 <span class="jp">ショッピング</span></h5>
+            <p>下午收工早可逛度假区商店，买北海道乳制品、伴手礼，为返程备点路上吃的。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>  <section id="d9" class="sec"><div class="sec-eye">Day 9 · 12/27 周五</div><h2>归途暂歇</h2></section>
+  <article class="day d1">
+    <div class="day-h">
+      <div class="dnum">Day 9 · 12/27 周五</div>
+      <h3>归途暂歇</h3>
+      <div class="date">12月27日（周五）</div>
+      <div class="theme">从雪国折返成田，把一路的暖意收进行李</div>
+      <div class="wx" data-loc="narita27" data-date="2026-12-27">
+        <span class="t" data-wx="temp">☀️ 9° / 1°</span>
+        <span data-wx="desc">晴 · 回到关东</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Narita" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.7719,140.3928,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <img class="heroimg" src="img/d9.jpg" alt="归途折返">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 留寿都 → 成田</div>
+        <div class="rm-flow">
+          <span class="rn term">留寿都</span>
+          <span class="rseg">🚌 约120分</span>
+          <span class="rn">新千岁</span>
+          <span class="rseg">✈ MM578</span>
+          <span class="rn term">成田</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">早</span><h4>退房 → 新千岁空港</h4></div>
+          <p>退房后乘接驳大巴（或 Big Runs）回新千岁，雪天路况留足约 3 小时余量，别卡着点赶。</p>
+          <div class="chips"><span class="chip">🚌 巴士</span><span class="chip">⏱ 约120分</span><span class="chip book">📅 已约</span></div>
+        </div>
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">午/下午</span><h4>新千岁 → 成田（MM578）</h4></div>
+          <p>国内段 MM578 时刻待确认；落地成田后转乘机场巴士/接驳前往酒店，当晚住成田机场附近。</p>
+          <div class="chips"><span class="chip">✈ 国内段</span><span class="chip book">🤝 先确认时刻</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>成田机场附近酒店 入住</h4><span class="jp">成田空港周辺</span></div>
+          <p>⚠️ 具体酒店<b>暂空</b>，预订后补入；建议选机场接驳车可直达的酒店，省去明早返程的折腾。</p>
+          <div class="chips"><span class="chip">🏨 待订</span><span class="chip book">⚠️ 补信息</span></div>
+        </div>
+        <div class="stop run">
+          <div class="ttl"><span class="time">夜</span><h4>早睡 · 明早返杭</h4></div>
+          <p>明早成田直飞杭州，今晚早点休息；把护照、登机牌、退税单放一起，明早不慌。</p>
+          <div class="chips"><span class="chip">🧳 早睡</span></div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>新千岁机场国内线有拉面街，可提前到机场吃；成田酒店周边或酒店内解决晚餐。</li></ul></div>
+      <details class="alt">
+        <summary>📍 附近备选（到得早 / 想逛逛）</summary>
+        <div class="inner">
+          <div class="altspot">
+            <h5>新千岁机场哆啦A梦乐园 <span class="jp">ドラえもんわくわくスカイパーク</span></h5>
+            <p>新千岁机场内的主题乐园，候机时孩子可玩；成田机场也有购物与美食可逛。</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <section id="d10" class="sec"><div class="sec-eye">Day 10 · 12/28 周六</div><h2>载暖归家</h2></section>
+  <article class="day d2">
+    <div class="day-h">
+      <div class="dnum">Day 10 · 12/28 周六</div>
+      <h3>载暖归家</h3>
+      <div class="date">12月28日（周六）</div>
+      <div class="theme">十天两城的慢旅收尾，把雪与汤的暖意一起带回家</div>
+      <div class="wx" data-loc="narita27" data-date="2026-12-28">
+        <span class="t" data-wx="temp">☀️ 9° / 0°</span>
+        <span data-wx="desc">晴 · 回程日</span>
+        <span class="btns">
+          <a href="https://www.google.com/search?q=weather+Narita" target="_blank" rel="noopener">🌤 实时天气</a>
+          <a href="https://www.windy.com/?35.7719,140.3928,11" target="_blank" rel="noopener">🌧 雨云雷达</a>
+        </span>
+        <span class="wxtip" data-wx="tip"></span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="routemap">
+        <div class="rm-h">🗺 今日路线 · 成田 → 杭州</div>
+        <div class="rm-flow">
+          <span class="rn term">成田酒店</span>
+          <span class="rseg">🚌 接驳</span>
+          <span class="rn">成田空港</span>
+          <span class="rseg">✈ 直飞</span>
+          <span class="rn term">杭州</span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="stop move">
+          <div class="ttl"><span class="time tnum">早</span><h4>退房 → 成田空港</h4></div>
+          <p>乘酒店接驳车（约 10–20 分）到机场；国际线建议提前 3 小时到，办退税、托运行李。</p>
+          <div class="chips"><span class="chip">🚌 接驳</span><span class="chip">⏱ 约10–20分</span></div>
+        </div>
+        <div class="stop">
+          <div class="ttl"><h4>成田 → 杭州直飞</h4><span class="jp">成田空港</span></div>
+          <p>值机、过关、免税店逛逛；把剩下的日元现金在机场花掉或换回。</p>
+          <div class="chips"><span class="chip">✈ 返程</span><span class="chip">🛫 提前3h</span></div>
+          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=35.7719,140.3928" target="_blank" rel="noopener">📍 地图</a><span class="coord">35.7719, 140.3928</span>
+          <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 机场退税需本人护照、商品与收据同带；免税商品别拆封托运，海关可能抽查。</div>
+        </div>
+      </div>
+      <div class="callout"><h4>🍽 今天吃</h4><ul><li>酒店早餐或机场餐厅；登机前再补点吃的，航班上备点零食给孩子。</li></ul></div>
+    </div>
+  </article>
+
+  <section id="hotel" class="sec">
+    <div class="sec-eye">Stay</div>
+    <h2>下榻酒店 & 设施</h2>
+    <p class="lead">两座城，两处下榻，都是能安放一家四口的舒服空间。</p>
+
+    <details class="fold" open>
+      <summary><span class="em">🏨</span>东京湾拉维斯塔酒店（12/19–12/23）</summary>
+      <div class="inner">
+        <h4>La Vista Tokyo Bay · ラビスタ東京ベイ</h4>
+        <p class="kv">东京都江东区<b>丰洲 6-4-40</b> · <b>2022 年开业</b> · 五钻 · <b>4.6 分 / 1501 条</b>评价<br>
+        特色：<b>天然温泉</b>顶楼展望浴场，窗边可看东京湾与彩虹桥；获评「非常适合家庭旅行」。</p>
+        <h4>设施与周边</h4>
+        <ul>
+          <li>入住 15:00 后 / 退房 11:00 前（以确认单为准）。</li>
+          <li>顶楼温泉（住客免费）、餐厅、丰洲/台场近在咫尺。</li>
+          <li>距台场驾车约 4km，购物、海滨散步都方便。</li>
+        </ul>
+        <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 酒店温泉谢绝有纹身者（或需遮盖贴）；泡汤毛巾别浸入池里。</div>
+      </div>
+    </details>
+
+    <details class="fold" open>
+      <summary><span class="em">🏔</span>留寿都度假酒店（12/23–12/27）</summary>
+      <div class="inner">
+        <h4>Rusutsu Resort Hotel &amp; Convention · ルスツリゾート</h4>
+        <p class="kv">房型 <b>Junior Suite Mountain View</b>（<b>66㎡ 大套房</b>，最大 4 人，全酒店仅 7 间）· <b>含早餐</b><br>
+        位置：<b>紧邻滑雪场</b>，出门即雪道；温泉「ことぶきの湯」。</p>
+        <h4>ことぶきの湯 温泉</h4>
+        <ul>
+          <li>2019 年开业，<b>露天池 20m</b>、<b>洞窟风吕</b>，泉质为钠-碳酸氢盐泉。</li>
+          <li>住客免费，滑雪后泡汤最解乏。</li>
+        </ul>
+        <h4>滑雪场（步行即达）</h4>
+        <ul>
+          <li>三山（西、东、イゾラ）总降雪 58/62/118cm，干雪「一部滑走可」。</li>
+          <li>紧邻雪具租赁、滑雪学校、Kids Park、Family Course。</li>
+        </ul>
+        <div class="tipbox"><span class="lb">🇯🇵 小提示</span> 66㎡ 大套全馆仅 7 间，入住时可向酒店确认朝向与楼层，争取景观更好的房间。</div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="em">🛫</span>成田机场附近酒店（12/27 一晚）</summary>
+      <div class="inner">
+        <p class="kv">⚠️ <b>具体暂空</b>，预订后补入本页。建议选<b>机场接驳车直达</b>、含早餐的酒店，明早返程更从容。</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="ski" class="sec">
+    <div class="sec-eye">Ski</div>
+    <h2>滑雪攻略（留寿都）</h2>
+    <p class="lead">北海道主要就是滑雪，这份攻略专为「一家四口、含两位初学孩子」准备。</p>
+
+    <details class="fold" open>
+      <summary><span class="em">⛷</span>雪况 & 雪票</summary>
+      <div class="inner">
+        <ul>
+          <li>三山雪况约 <b>25 / 25 / 35cm</b>，总降雪 <b>58 / 62 / 118cm</b>，干粉雪「一部滑走可」。</li>
+          <li>滑雪票 <b>自理</b>（行程单注明），到达后按实际天数购买；雪具租赁另付。</li>
+          <li>缆车/索道开放时间约 <b>9:00–16:00</b>，天黑早，别贪滑。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="em">🎿</span>装备 & 课程</summary>
+      <div class="inner">
+        <ul>
+          <li>雪具租赁：双板/单板、雪服、头盔、护目镜都能租，酒店旁即租赁点。</li>
+          <li>零基础建议先上<b>入门课</b>；孩子一个小学高年级、一个高中，报「青少年/成人入门班」。</li>
+          <li>注意：<b>Samurai Kids 课只收 4–7 岁</b>，对这两个孩子不适用。</li>
+          <li>自带：防水手套、保暖内衣、雪袜、护手霜、暖宝宝；雪服可租也可自带。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="em">👨‍👩‍👧‍👦</span>亲子 & 安全</summary>
+      <div class="inner">
+        <ul>
+          <li>Family Course、Kids Park 适合全家参与，不滑雪也能玩雪地轮胎、堆雪人。</li>
+          <li>粉雪松软但更费力，量力而行；天冷注意脸、手防冻。</li>
+          <li>滑雪时别落单，尤其孩子；约定集合点与时间，手机放防水袋并充满电。</li>
+          <li>雪道外（off-piste）风险高，不去未开放区域。</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="callout warn">
+      <h4>⚠️ 滑雪安全三件套</h4>
+      <ul>
+        <li>头盔必戴（可租），护目镜防雪盲与风雪。</li>
+        <li>遵守雪道分级，新手别上中高级道。</li>
+        <li>摔跤时侧向倒下、别用手硬撑；先学会如何安全摔倒。</li>
+      </ul>
+    </div>
+  </section>  <section id="fee" class="sec">
+    <div class="sec-eye">Budget</div>
+    <h2>费用划分（谁出钱 · 多少）</h2>
+    <p class="lead">把旅行社会费与自费项分开列清，结账时一目了然。</p>
+
+    <div class="callout">
+      <h4>✅ 旅行社费用（已含部分）</h4>
+      <ul>
+        <li><b>北海道留寿都酒店</b>（含早，12/23–12/27 共 4 晚）裸价 <span class="tnum">739,730 円</span>。</li>
+        <li>含 <b>住宿税</b> 与 <b>机场往返接送大巴</b>。</li>
+        <li>+5% 服务费 <span class="tnum">36,987 円</span>。</li>
+        <li>合计 <b><span class="tnum">776,717 円</span></b>。</li>
+      </ul>
+    </div>
+
+    <div class="tipbox"><span class="lb">🇯🇵 小提示：北海道住宿税</span> 北海道住宿税按已公布安排<b>自 2026 年 4 月起实施</b>，此行已在实施后；结账时确认报价是否已含该项、以及入汤税（温泉税）是否另收。</div>
+
+    <div class="callout">
+      <h4>🚗 包车（2 天）</h4>
+      <ul>
+        <li>参考价 <span class="tnum">130,000 円</span>：热海 1 天（东京往返）+ 东京市内 1 天，含往返高速、每天 10 小时。</li>
+        <li>本路书暂按 <b>12/20 东京市内、12/21 热海</b> 排布，具体日期待定可对调。</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <h4>💰 自费 / 自理部分（记得预留预算）</h4>
+      <ul>
+        <li><b>滑雪票自理</b>（行程单注明）；雪具租赁、滑雪课程另付。</li>
+        <li><b>东京酒店</b>（东京湾拉维斯塔 12/19–12/23）费用自理。</li>
+        <li><b>机票</b>：杭州⇄成田往返 + 国内段 BC713 / MM578，自理。</li>
+        <li><b>成田机场附近酒店</b>（12/27 一晚）自理。</li>
+        <li>留寿都机场巴士若未由旅行社代订，需自订 <b>Big Runs</b>：<span class="tnum">5,000 円/人/单程</span>（7 天前预约）。</li>
+        <li>餐食、门票、购物、温泉外消费等日常开销自理。</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <h4>💱 支付小贴士</h4>
+      <ul>
+        <li>留寿都、雪场大多可刷卡；小摊、神社香钱备点现金。</li>
+        <li>日本仍有许多店只收现金或交通 IC 卡，随身备 <b>2–3 万日元现金</b>更稳妥。</li>
+        <li>药妆/百货满 5000 円可免税，记得带护照。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="eat" class="sec">
+    <div class="sec-eye">Eat &amp; Order</div>
+    <h2>当地美食 &amp; 点餐日语</h2>
+    <details class="fold" open>
+      <summary><span class="em">🐟</span>必吃招牌（点餐照着指）</summary>
+      <div class="inner">
+        <div class="dish"><div class="em">🍛</div><div><div class="cn">汤咖喱 <span class="ja">スープカレー</span></div><div class="desc">札幌/北海道名物，暖身首选，辣度可选，配米饭很香。</div></div></div>
+        <div class="dish"><div class="em">🍜</div><div><div class="cn">味噌拉面 <span class="ja">みそラーメン</span></div><div class="desc">北海道代表拉面，浓郁味噌汤底，配黄油玉米更香。</div></div></div>
+        <div class="dish"><div class="em">🍣</div><div><div class="cn">海鲜丼 <span class="ja">かいせんどん</span></div><div class="desc">海胆、鲑鱼子、帆立贝铺满一碗，靠港的北海道海鲜新鲜。</div></div></div>
+        <div class="dish"><div class="em">🥩</div><div><div class="cn">成吉思汗烤肉 <span class="ja">ジンギスカン</span></div><div class="desc">烤羊肉锅物，北海道人气，配啤酒很过瘾。</div></div></div>
+        <div class="dish"><div class="em">🍦</div><div><div class="cn">北海道乳制品 <span class="ja">乳製品・ソフトクリーム</span></div><div class="desc">牛奶、冰淇淋、芝士，北海道奶香浓，孩子最爱。</div></div></div>
+        <div class="dish"><div class="em">🥘</div><div><div class="cn">留寿都酒店自助 <span class="ja">オクトーバーフェスト</span></div><div class="desc">北海道 buffet，不可预约、先到先得；另有しゃぶしゃぶ完全预约制。</div></div></div>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span class="em">🗣</span>不会日语 · 实用短句</summary>
+      <div class="inner">
+        <div class="phrase"><div class="cn">请给我这个</div><div class="ja">これをください</div><div class="ro">kore o kudasai</div></div>
+        <div class="phrase"><div class="cn">推荐哪个？</div><div class="ja">おすすめはどれですか</div><div class="ro">osusume wa dore desu ka</div></div>
+        <div class="phrase"><div class="cn">不要辣</div><div class="ja">辛くしないでください</div><div class="ro">karaku shinaide kudasai</div></div>
+        <div class="phrase"><div class="cn">结账</div><div class="ja">お会計お願いします</div><div class="ro">okaikei onegaishimasu</div></div>
+        <div class="phrase"><div class="cn">我要打包</div><div class="ja">お持ち帰りで</div><div class="ro">omochikaeri de</div></div>
+        <div class="phrase"><div class="cn">请问在哪里？</div><div class="ja">どこですか</div><div class="ro">doko desu ka</div></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="sos" class="sec">
+    <div class="sec-eye">Safety</div>
+    <h2>应急 &amp; 安全</h2>
+    <div class="callout warn"><h4>📞 紧急电话</h4>
+      <ul>
+        <li><b>警察 110</b> · <b>急救 / 火灾 119</b></li>
+        <li><b>JNTO 访日热线 050-3816-2787</b>（24h · 含中文）</li>
+        <li>中国驻日本大使馆领事保护：<b>03-3403-3064</b></li>
+      </ul>
+    </div>
+    <div class="callout"><h4>🎿 滑雪 / 冬季安全</h4>
+      <ul>
+        <li>滑雪受伤先在雪场找巡逻队（Patrol），再视情况就医；买份<b>含滑雪的旅行险</b>更安心。</li>
+        <li>雪天路滑、天冷防冻伤；夜间出行穿防滑鞋。</li>
+        <li>北海道昼夜温差大（夜间可到 -16℃），老人孩子注意保暖。</li>
+      </ul>
+    </div>
+    <div class="callout"><h4>🪧 看懂这些日文牌示</h4>
+      <ul><li>立入禁止＝禁止进入 · 撮影禁止＝禁止拍照 · 本日休館＝今日闭馆 · 駐車禁止＝禁止停车 · 凍結注意＝路面结冰注意</li></ul>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="hr"></div>
+    <p>《雪落共白头》 · 2026.12.19–12.28 · 夫妻 + 两个孩子 · 东京湾拉维斯塔 + 留寿都滑雪<br>
+    十天两城跨圣诞，从东京湾的暖汤走到北海道粉雪深处。雪落肩头时，一家人的暖意比风景记得更久。<br>
+    营业时间 / 班次 / 票价等可能变动，关键项出发前按「行前必读」清单复核。祝旅途愉快 ✨</p>
+  </div></div></div>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.pills a[data-t]'));
+    var map = {};
+    links.forEach(function(a){ var id=a.getAttribute('href').slice(1); map[id]=a; });
+    var ids = Object.keys(map);
+    if(!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('cur');});
+          var id=e.target.id; if(map[id]) map[id].classList.add('cur');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    ids.forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+  })();
+
+  // 实时天气：仅在 GCP 后端托管时生效；静态打开会静默保留快照。
+  (function(){
+    var nodes = document.querySelectorAll('.wx[data-loc]');
+    if(!nodes.length || !window.fetch) return;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 12000) : null;
+    fetch('/api/weather', {cache:'no-store', signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        if(to) clearTimeout(to);
+        if(!d || !d.days) return;
+        nodes.forEach(function(wx){
+          var info = d.days[wx.getAttribute('data-loc')];
+          if(!info) return;
+          var t = wx.querySelector('[data-wx="temp"]');
+          var de = wx.querySelector('[data-wx="desc"]');
+          var tp = wx.querySelector('[data-wx="tip"]');
+          if(t && info.temp) t.textContent = info.temp;
+          if(de && info.desc) de.textContent = info.desc;
+          if(tp){
+            var stale = d.stale ? ' stale' : '';
+            var lab = d.stale ? '缓存' : '实时';
+            tp.innerHTML = '<span class="live'+stale+'">🔄 '+lab+(d.updated?(' '+d.updated):'')+'</span> ' + (info.tip||'');
+          }
+        });
+      })
+      .catch(function(){ if(to) clearTimeout(to); });
+  })();
+</script>
+</body>
+</html>
