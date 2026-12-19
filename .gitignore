@@ -1,0 +1,28 @@
+# 渲染中间产物与原始大图（不上公网）
+_shots/
+img/
+img2/*.png
+img2/*.datauri.txt
+img2/*.log
+img2/*.jpg
+style_samples/
+style_samples2/
+index_standalone.html
+_body_part*.html
+_qa_*.html
+__pycache__/
+*.pyc
+*.bak
+
+# 开发过程与调研底稿：不上公网
+research/
+PROJECT.md
+HANDOFF_TO_CLAUDE.md
+copy_doubao.txt
+_test.txt
+_add_content.py
+_patch_body.py
+make_standalone.py
+build.py
+theme.css
+style-gallery.html
